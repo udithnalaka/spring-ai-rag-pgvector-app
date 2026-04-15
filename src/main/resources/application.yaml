@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: rag-pgvector-spring-ai
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rag-pdf-docs
+    username: postgres
+    password: postgres
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      embedding:
+        enabled=true:
+      chat:
+        options:
+          model: gpt-4.1-mini
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+        initialize-schema: true
+
+
+
